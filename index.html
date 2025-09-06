@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenDoor CRM</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <img src="apple-touch-icon.png" alt="logo" class="logo">
+      <div>
+        <h1>OpenDoor CRM</h1>
+        <div class="subtitle">Продажи дверей · PWA</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="themeToggle" title="Тема">🌙</button>
+      <button class="btn primary" id="loginBtn" data-login>Войти через Google</button>
+      <button class="btn ghost" id="logoutBtn" data-logout hidden>Выйти</button>
+      <img id="userAvatar" class="avatar" alt="" hidden>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="pipeline" class="active">Воронка</button>
+    <button data-tab="deals">Сделки</button>
+    <button data-tab="clients">Клиенты</button>
+    <button data-tab="tasks">Задачи</button>
+    <button data-tab="reports">Отчёты</button>
+    <button data-tab="settings">Настройки</button>
+  </nav>
+
+  <main class="page">
+    <section data-view="pipeline">
+      <div class="panel">
+        <h2>Воронка продаж</h2>
+        <div class="columns">
+          <div class="col"><h3>Лид</h3><div class="list" id="col-lead"></div></div>
+          <div class="col"><h3>Контакт</h3><div class="list" id="col-contact"></div></div>
+          <div class="col"><h3>Консультация</h3><div class="list" id="col-consult"></div></div>
+          <div class="col"><h3>КП/Накладная</h3><div class="list" id="col-offer"></div></div>
+          <div class="col"><h3>Оплата</h3><div class="list" id="col-payment"></div></div>
+          <div class="col"><h3>Доставка</h3><div class="list" id="col-delivery"></div></div>
+          <div class="col"><h3>Установка</h3><div class="list" id="col-install"></div></div>
+        </div>
+      </div>
+      <button class="fab" id="addDealBtn">+</button>
+    </section>
+
+    <section data-view="deals" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Сделки</h2>
+          <div class="spacer"></div>
+          <button class="btn" id="newDeal">+ Новая</button>
+        </div>
+        <div id="dealsList" class="table"></div>
+      </div>
+    </section>
+
+    <section data-view="clients" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Клиенты</h2>
+          <div class="spacer"></div>
+          <button class="btn" id="newClient">+ Клиент</button>
+        </div>
+        <div id="clientsList" class="table"></div>
+      </div>
+    </section>
+
+    <section data-view="tasks" hidden>
+      <div class="panel">
+        <h2>Задачи</h2>
+        <p>Напоминания о доставке/установке будут здесь.</p>
+      </div>
+    </section>
+
+    <section data-view="reports" hidden>
+      <div class="panel">
+        <h2>Отчёты</h2>
+        <ul>
+          <li>Выручка, маржа</li>
+          <li>Эффективность менеджеров</li>
+          <li>Топ товары</li>
+        </ul>
+      </div>
+    </section>
+
+    <section data-view="settings" hidden>
+      <div class="panel">
+        <h2>Настройки</h2>
+        <p id="userName"></p>
+        <p>Приложение можно установить: <b>Поделиться → На экран «Домой»</b>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    // Переключатель темы
+    const key='od_theme';
+    const apply=t=>{document.documentElement.dataset.theme=t; localStorage.setItem(key,t);};
+    document.getElementById('themeToggle').onclick=()=>apply((localStorage.getItem(key)||'dark')==='dark'?'light':'dark');
+    apply(localStorage.getItem(key)||'dark');
+  </script>
+</body>
+</html>
